@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Spojrzyj – prosta aplikacja Android do zarządzania soczewkami kontaktowymi. Pilnuj terminów wymiany, zapisuj przepisy i nigdy nie zapomnij o soczewkach." />
+  <title>Spojrzyj – Soczewki kontaktowe</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --p:    #006876;
+      --p2:   #004E57;
+      --p3:   #003840;
+      --acc:  #4DD8E8;
+      --acc2: #00BCD4;
+      --surf: #F0FAFB;
+      --surf2:#E0F7FA;
+      --txt:  #0F1A1C;
+      --txt2: #3D5059;
+      --txt3: #6B8087;
+      --wh:   #ffffff;
+      --brd:  rgba(0,104,118,.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--txt); background: var(--wh);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .fade-up:nth-child(2) { transition-delay: .1s; }
+    .fade-up:nth-child(3) { transition-delay: .2s; }
+    .fade-up:nth-child(4) { transition-delay: .3s; }
+    .fade-up:nth-child(5) { transition-delay: .35s; }
+    .fade-up:nth-child(6) { transition-delay: .4s; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--brd);
+    }
+    .nav-wrap {
+      max-width: 1160px; margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none; color: var(--p);
+      font-weight: 800; font-size: 1.12rem; letter-spacing: -.01em;
+    }
+    .logo img { width: 36px; height: 36px; border-radius: 9px; }
+    nav { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      text-decoration: none; color: var(--txt2); font-size: .875rem; font-weight: 500;
+      padding: 7px 14px; border-radius: 8px; transition: background .18s, color .18s;
+    }
+    .nav-link:hover { background: var(--surf); color: var(--p); }
+    .nav-cta {
+      background: var(--p); color: var(--wh) !important;
+      padding: 9px 20px; border-radius: 100px; margin-left: 8px;
+      font-weight: 700; font-size: .875rem;
+      box-shadow: 0 2px 12px rgba(0,104,118,.25);
+      transition: background .18s, transform .15s, box-shadow .15s;
+    }
+    .nav-cta:hover { background: var(--p2); transform: translateY(-1px); box-shadow: 0 4px 18px rgba(0,104,118,.35); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #E8FAFB 0%, #D4F4F8 40%, #EAF9FA 100%);
+      padding: 80px 32px 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(77,216,232,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(0,104,118,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    /* subtle dot grid */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(0,104,118,.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: flex-end;
+    }
+    .hero-text { padding-bottom: 88px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,104,118,.1); color: var(--p);
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 24px; border: 1px solid rgba(0,104,118,.15);
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--acc); flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(77,216,232,.3);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 900; line-height: 1.1; letter-spacing: -.03em;
+      margin-bottom: 20px;
+    }
+    .hero h1 .accent { color: var(--p); }
+    .hero-sub {
+      font-size: 1.08rem; color: var(--txt2); line-height: 1.7;
+      max-width: 440px; margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+
+    /* Google Play badge */
+    .play-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #0F1A1C; color: var(--wh);
+      text-decoration: none; border-radius: 14px;
+      padding: 11px 20px;
+      transition: transform .18s, box-shadow .18s;
+      box-shadow: 0 4px 20px rgba(15,26,28,.3);
+    }
+    .play-badge:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(15,26,28,.35); }
+    .play-badge-icon { flex-shrink: 0; width: 26px; height: 26px; }
+    .play-badge-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .play-badge-text small { font-size: .68rem; font-weight: 400; opacity: .7; }
+    .play-badge-text strong { font-size: 1rem; font-weight: 700; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--p); font-weight: 600; font-size: .9rem;
+      padding: 12px 22px; border-radius: 14px;
+      border: 1.5px solid rgba(0,104,118,.25);
+      background: rgba(255,255,255,.6);
+      backdrop-filter: blur(8px);
+      transition: all .18s;
+    }
+    .btn-ghost:hover { background: rgba(0,104,118,.07); border-color: var(--p); }
+
+    .hero-mini-stats {
+      display: flex; gap: 28px; flex-wrap: wrap;
+    }
+    .hstat { display: flex; align-items: center; gap: 8px; }
+    .hstat-icon { color: var(--p); font-size: 1rem; }
+    .hstat-text { font-size: .82rem; color: var(--txt3); font-weight: 500; }
+    .hstat-text strong { color: var(--txt); font-weight: 700; }
+
+    /* hero phone */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: flex-end;
+      gap: 16px;
+    }
+    .hero-phone {
+      width: 230px; flex-shrink: 0;
+      background: #111618; border-radius: 44px; padding: 10px;
+      box-shadow:
+        0 40px 80px rgba(0,0,0,.35),
+        0 0 0 1px rgba(255,255,255,.06) inset;
+      animation: floatPhone 5s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    .hero-phone img {
+      width: 100%; border-radius: 36px; display: block;
+    }
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0) rotate(-.5deg); }
+      50%       { transform: translateY(-12px) rotate(.5deg); }
+    }
+
+    /* ── TRUST STRIP ── */
+    .trust {
+      background: var(--wh);
+      border-bottom: 1px solid var(--brd);
+      padding: 0 32px;
+    }
+    .trust-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: stretch;
+    }
+    .titem {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      gap: 14px; padding: 28px 16px;
+      border-right: 1px solid var(--brd);
+    }
+    .titem:last-child { border-right: none; }
+    .titem-icon {
+      width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(0,104,118,.1), rgba(77,216,232,.12));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .titem-val { font-size: 1.5rem; font-weight: 900; color: var(--p); line-height: 1; }
+    .titem-lbl { font-size: .75rem; color: var(--txt3); font-weight: 500; }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 96px 32px; }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    .sec-header { margin-bottom: 56px; }
+    .sec-header.centered { text-align: center; }
+    .sec-header.centered .sec-sub { margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--p); margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: ''; width: 16px; height: 2px;
+      background: var(--acc); border-radius: 2px;
+    }
+    .sec-h {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 800; letter-spacing: -.025em; line-height: 1.18;
+      margin-bottom: 14px;
+    }
+    .sec-sub { font-size: .97rem; color: var(--txt2); max-width: 520px; line-height: 1.7; }
+
+    /* ── FEATURES ── */
+    .features { background: var(--wh); }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feat {
+      background: var(--surf);
+      border: 1px solid var(--brd);
+      border-radius: 20px; padding: 28px;
+      transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s;
+      position: relative; overflow: hidden;
+    }
+    .feat::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--p), var(--acc));
+      opacity: 0; transition: opacity .22s;
+    }
+    .feat:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,104,118,.12); border-color: rgba(0,104,118,.2); }
+    .feat:hover::after { opacity: 1; }
+    .feat-ico {
+      width: 48px; height: 48px; border-radius: 13px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .feat-ico.teal   { background: linear-gradient(135deg, #E0F7FA, #B2EBF2); }
+    .feat-ico.blue   { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+    .feat-ico.green  { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+    .feat-ico.purple { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); }
+    .feat-ico.orange { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
+    .feat-ico.pink   { background: linear-gradient(135deg, #FCE4EC, #F8BBD9); }
+    .feat h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
+    .feat p  { font-size: .86rem; color: var(--txt2); line-height: 1.68; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: linear-gradient(170deg, var(--surf2) 0%, #EAF9FA 100%); }
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; position: relative;
+    }
+    .steps-row::before {
+      content: '';
+      position: absolute; top: 28px; left: calc(50% / 3); right: calc(50% / 3);
+      height: 2px;
+      background: linear-gradient(90deg, var(--p), var(--acc), var(--p));
+      opacity: .25;
+    }
+    .step { text-align: center; padding: 0 24px; }
+    .step-num {
+      width: 56px; height: 56px; margin: 0 auto 22px;
+      border-radius: 50%; background: var(--p); color: var(--wh);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 900;
+      box-shadow: 0 6px 24px rgba(0,104,118,.35);
+      position: relative; z-index: 1;
+    }
+    .step h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -.01em; }
+    .step p  { font-size: .88rem; color: var(--txt2); line-height: 1.68; }
+
+    /* ── SCREENSHOTS ── */
+    .screenshots { background: var(--wh); overflow: hidden; }
+    .phones-stage {
+      display: flex; justify-content: center; align-items: flex-end;
+      gap: 24px; margin-top: 56px;
+    }
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .phone-frame {
+      background: #111618; border-radius: 44px; padding: 10px;
+      box-shadow:
+        0 32px 80px rgba(0,0,0,.3),
+        0 0 0 1px rgba(255,255,255,.05) inset;
+      transition: transform .35s cubic-bezier(.22,1,.36,1);
+    }
+    .phone-frame:hover { transform: translateY(-8px) scale(1.02); }
+    .phone-frame img { width: 100%; border-radius: 36px; display: block; }
+    .phone-frame.main { width: 230px; }
+    .phone-frame.side { width: 190px; }
+    .phone-wrap.left  .phone-frame { transform: rotate(-4deg); }
+    .phone-wrap.left  .phone-frame:hover { transform: rotate(-2deg) translateY(-8px); }
+    .phone-wrap.right .phone-frame { transform: rotate(4deg); }
+    .phone-wrap.right .phone-frame:hover { transform: rotate(2deg) translateY(-8px); }
+    .phone-caption {
+      font-size: .75rem; font-weight: 600; color: var(--txt3);
+      text-align: center; letter-spacing: .02em;
+    }
+
+    /* ── PRIVACY CALLOUT ── */
+    .privacy-callout { background: var(--surf); }
+    .callout-card {
+      background: linear-gradient(135deg, var(--p) 0%, var(--p2) 100%);
+      border-radius: 28px; padding: 56px 64px;
+      display: flex; align-items: center; gap: 56px;
+      position: relative; overflow: hidden;
+    }
+    .callout-card::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(77,216,232,.12);
+    }
+    .callout-card::after {
+      content: '';
+      position: absolute; bottom: -80px; right: 120px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,.05);
+    }
+    .callout-icon {
+      width: 72px; height: 72px; border-radius: 20px; flex-shrink: 0;
+      background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; position: relative; z-index: 1;
+    }
+    .callout-body { flex: 1; position: relative; z-index: 1; }
+    .callout-body h3 { font-size: 1.5rem; font-weight: 800; color: var(--wh); margin-bottom: 10px; letter-spacing: -.02em; }
+    .callout-body p  { font-size: .95rem; color: rgba(255,255,255,.75); line-height: 1.7; }
+    .callout-checks { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .callout-check {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .88rem; color: rgba(255,255,255,.85); font-weight: 500;
+    }
+    .callout-check::before {
+      content: '✓'; width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(77,216,232,.3); display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 800; color: var(--acc); flex-shrink: 0;
+      line-height: 20px; text-align: center;
+    }
+
+    /* ── GLOSSARY ── */
+    .glossary { background: var(--wh); }
+    .gterms {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px; margin-top: 48px;
+    }
+    .gterm {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--surf); border: 1px solid var(--brd);
+      border-radius: 14px; padding: 18px 20px;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .gterm:hover { border-color: rgba(0,104,118,.25); box-shadow: 0 4px 16px rgba(0,104,118,.08); }
+    .gabbr {
+      font-weight: 900; color: var(--p); font-size: .95rem;
+      min-width: 40px; padding-top: 1px;
+    }
+    .gdesc { font-size: .85rem; color: var(--txt2); line-height: 1.55; }
+
+    /* ── LANGUAGES ── */
+    .langs { background: var(--surf); text-align: center; }
+    .lchips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 36px; }
+    .lchip {
+      background: var(--wh); border: 1px solid var(--brd);
+      border-radius: 100px; padding: 9px 20px;
+      font-size: .84rem; font-weight: 500; color: var(--txt);
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .lchip:hover { border-color: rgba(0,104,118,.3); box-shadow: 0 2px 12px rgba(0,104,118,.08); }
+
+    /* ── DOWNLOAD ── */
+    .download {
+      background: var(--wh); text-align: center;
+    }
+    .download-card {
+      background: linear-gradient(145deg, #0F2428 0%, var(--p3) 100%);
+      border-radius: 32px; padding: 80px 40px;
+      position: relative; overflow: hidden;
+    }
+    .download-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 50% 80% at 90% 50%, rgba(77,216,232,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 10% 50%, rgba(0,104,118,.2) 0%, transparent 60%);
+    }
+    .download-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .download-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+    .download-card h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 900; letter-spacing: -.03em; color: var(--wh); margin-bottom: 14px;
+    }
+    .download-card p { color: rgba(255,255,255,.65); font-size: .97rem; line-height: 1.7; margin-bottom: 36px; }
+    .download-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .req-note { font-size: .75rem; color: rgba(255,255,255,.38); }
+
+    /* ── FOOTER ── */
+    footer { background: #090E10; padding: 56px 32px; }
+    .footer-wrap {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 10px; }
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .footer-logo img { width: 28px; height: 28px; border-radius: 7px; }
+    .footer-logo span { font-size: .95rem; font-weight: 800; color: #C8D8DC; letter-spacing: -.01em; }
+    .footer-tagline { font-size: .8rem; color: #4A6068; }
+    .footer-links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .footer-nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .footer-nav a {
+      text-decoration: none; color: #5A7880; font-size: .82rem; font-weight: 500;
+      padding: 5px 10px; border-radius: 6px; transition: color .18s, background .18s;
+    }
+    .footer-nav a:hover { color: var(--acc); background: rgba(77,216,232,.06); }
+    .footer-copy { font-size: .74rem; color: #2D4048; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .feat-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-text { padding-bottom: 72px; }
+      .trust-inner { flex-wrap: wrap; }
+      .titem { flex: 1 1 40%; border-right: none; border-bottom: 1px solid var(--brd); }
+      .titem:nth-child(odd) { border-right: 1px solid var(--brd); }
+      .titem:nth-last-child(-n+2) { border-bottom: none; }
+      .callout-card { flex-direction: column; gap: 28px; padding: 40px 32px; }
+      .footer-wrap { grid-template-columns: 1fr; }
+      .footer-links { align-items: flex-start; }
+      .footer-nav { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .nav-wrap { padding: 0 20px; }
+      .nav-link { display: none; }
+      section { padding: 72px 20px; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .steps-row { grid-template-columns: 1fr; gap: 40px; }
+      .steps-row::before { display: none; }
+      .phones-stage .phone-wrap.left,
+      .phones-stage .phone-wrap.right { display: none; }
+      .phone-frame.main { width: 200px; }
+      .callout-card { padding: 32px 24px; }
+      .download-card { padding: 56px 24px; border-radius: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo">
+      <img src="icon.svg" alt="Spojrzyj">
+      Spojrzyj
+    </a>
+    <nav>
+      <a href="#features" class="nav-link">Funkcje</a>
+      <a href="#how" class="nav-link">Jak działa</a>
+      <a href="#screenshots" class="nav-link">Podgląd</a>
+      <a href="privacy.html" class="nav-link">Prywatność</a>
+      <a href="https://play.google.com/store/apps/details?id=com.anioncode.spojrzyj"
+         target="_blank" rel="noopener" class="nav-link nav-cta">Pobierz</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-text">
+      <div class="hero-badge">Android · v3.0 · Bezpłatna</div>
+      <h1>Nigdy więcej<br><span class="accent">przeterminowanych</span><br>soczewek</h1>
+      <p class="hero-sub">Połącz datę otwarcia, czas noszenia i inteligentne powiadomienia w jednym miejscu. Jeden rzut oka — i wszystko wiesz.</p>
+
+      <div class="hero-ctas">
+        <a href="https://play.google.com/store/apps/details?id=com.anioncode.spojrzyj"
+           target="_blank" rel="noopener" class="play-badge">
+          <!-- Google Play triangle icon -->
+          <svg class="play-badge-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 2.5L19.5 12L4.5 21.5V2.5Z" fill="url(#gp1)"/>
+            <defs>
+              <linearGradient id="gp1" x1="4.5" y1="2.5" x2="19.5" y2="12" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4DD8E8"/>
+                <stop offset="1" stop-color="#00B4CC"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="play-badge-text">
+            <small>Dostępne w</small>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+        <a href="#features" class="btn-ghost">
+          Poznaj funkcje
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-mini-stats">
+        <div class="hstat">
+          <span class="hstat-icon">🔒</span>
+          <span class="hstat-text"><strong>100%</strong> lokalnie</span>
+        </div>
+        <div class="hstat">
+          <span class="hstat-icon">🌍</span>
+          <span class="hstat-text"><strong>9</strong> języków</span>
+        </div>
+        <div class="hstat">
+          <span class="hstat-icon">✨</span>
+          <span class="hstat-text">Bez rejestracji</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-phone">
+        <img src="screen_dashboard.png" alt="Moje soczewki" />
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ TRUST STRIP ═══ -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="titem fade-up">
+      <div class="titem-icon">🔒</div>
+      <div>
+        <div class="titem-val">0</div>
+        <div class="titem-lbl">serwerów — dane tylko na telefonie</div>
+      </div>
+    </div>
+    <div class="titem fade-up">
+      <div class="titem-icon">🌍</div>
+      <div>
+        <div class="titem-val">9</div>
+        <div class="titem-lbl">obsługiwanych języków</div>
+      </div>
+    </div>
+    <div class="titem fade-up">
+      <div class="titem-icon">📅</div>
+      <div>
+        <div class="titem-val">6+</div>
+        <div class="titem-lbl">trybów czasu noszenia</div>
+      </div>
+    </div>
+    <div class="titem fade-up">
+      <div class="titem-icon">⚡</div>
+      <div>
+        <div class="titem-val">v3.0</div>
+        <div class="titem-lbl">aktualna wersja</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="eyebrow">Funkcje</div>
+      <h2 class="sec-h">Wszystko, czego potrzebujesz</h2>
+      <p class="sec-sub">Prosta aplikacja, która robi dokładnie to, co powinna — bez rejestracji, bez chmury, bez zbędnych komplikacji.</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat fade-up">
+        <div class="feat-ico teal">🔔</div>
+        <h3>Powiadomienia o wymianie</h3>
+        <p>Dostaniesz przypomnienie dokładnie w dniu, gdy soczewki wymagają wymiany — nawet gdy o tym zapomnisz.</p>
+      </div>
+      <div class="feat fade-up">
+        <div class="feat-ico blue">⏱️</div>
+        <h3>Wskaźnik czasu noszenia</h3>
+        <p>Kółkowy pasek postępu pokazuje na bieżąco, ile procent czasu noszenia minęło. Jeden rzut oka wystarczy.</p>
+      </div>
+      <div class="feat fade-up">
+        <div class="feat-ico green">📋</div>
+        <h3>Historia przepisów</h3>
+        <p>Zapisuj wyniki wizyt u okulisty — sferę, cylinder, oś, BC i średnicę — i porównuj zmiany w czasie.</p>
+      </div>
+      <div class="feat fade-up">
+        <div class="feat-ico purple">📅</div>
+        <h3>Eksport do kalendarza</h3>
+        <p>Dodaj datę wymiany bezpośrednio do systemowego kalendarza jednym dotknięciem.</p>
+      </div>
+      <div class="feat fade-up">
+        <div class="feat-ico orange">🎨</div>
+        <h3>Motywy tęczówki</h3>
+        <p>Wybierz kolor pasujący do Twoich oczu: niebieski, zielony, szary, piwny, brązowy lub bursztynowy.</p>
+      </div>
+      <div class="feat fade-up">
+        <div class="feat-ico pink">📱</div>
+        <h3>Widget na ekran główny</h3>
+        <p>Podgląd aktualnych soczewek i dni do wymiany zawsze pod ręką — bez otwierania aplikacji.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-header centered">
+      <div class="eyebrow">Jak działa</div>
+      <h2 class="sec-h">Trzy kroki do spokoju</h2>
+      <p class="sec-sub">Zacznij w mniej niż minutę. Bez rejestracji, bez konfiguracji.</p>
+    </div>
+
+    <div class="steps-row">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h3>Dodaj swoje soczewki</h3>
+        <p>Wybierz typ, podaj datę otwarcia i czas noszenia. Opcjonalnie uzupełnij parametry przepisu okulistycznego.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <h3>Obserwuj postęp</h3>
+        <p>Ekran główny i widget pokazują aktualny stan — ile dni zostało i kiedy czas na wymianę.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <h3>Wymień na czas</h3>
+        <p>Gdy nadejdzie termin, dostaniesz powiadomienie. Potwierdź wymianę i zacznij liczyć od nowa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCREENSHOTS ═══ -->
+<section class="screenshots" id="screenshots">
+  <div class="wrap">
+    <div class="sec-header centered">
+      <div class="eyebrow">Podgląd</div>
+      <h2 class="sec-h">Przejrzysty, nowoczesny interfejs</h2>
+      <p class="sec-sub">Material Design 3 z obsługą jasnego i ciemnego motywu.</p>
+    </div>
+
+    <div class="phones-stage">
+      <div class="phone-wrap left fade-up">
+        <div class="phone-frame side">
+          <img src="screen_history.png" alt="Historia soczewek" loading="lazy" />
+        </div>
+        <span class="phone-caption">Historia</span>
+      </div>
+      <div class="phone-wrap fade-up">
+        <div class="phone-frame main">
+          <img src="screen_dashboard.png" alt="Ekran główny" loading="lazy" />
+        </div>
+        <span class="phone-caption">Moje soczewki</span>
+      </div>
+      <div class="phone-wrap right fade-up">
+        <div class="phone-frame side">
+          <img src="screen_add.png" alt="Dodaj soczewkę" loading="lazy" />
+        </div>
+        <span class="phone-caption">Dodaj soczewkę</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRIVACY CALLOUT ═══ -->
+<section class="privacy-callout">
+  <div class="wrap">
+    <div class="callout-card">
+      <div class="callout-icon">🔒</div>
+      <div class="callout-body">
+        <h3>Twoje dane zostają tylko u Ciebie</h3>
+        <p>Aplikacja nie ma żadnych serwerów. Wszystkie informacje o soczewkach i przepisach są przechowywane wyłącznie lokalnie na Twoim urządzeniu.</p>
+        <div class="callout-checks">
+          <div class="callout-check">Brak konta, brak rejestracji</div>
+          <div class="callout-check">Brak synchronizacji z chmurą</div>
+          <div class="callout-check">Usunięcie aplikacji = usunięcie danych</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GLOSSARY ═══ -->
+<section class="glossary">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="eyebrow">Słowniczek</div>
+      <h2 class="sec-h">Nie wiesz, co oznaczają skróty?</h2>
+      <p class="sec-sub">Wbudowany słowniczek terminów okulistycznych — bez googlowania.</p>
+    </div>
+
+    <div class="gterms">
+      <div class="gterm fade-up">
+        <span class="gabbr">OS</span>
+        <span class="gdesc">Oculus Sinister – lewe oko</span>
+      </div>
+      <div class="gterm fade-up">
+        <span class="gabbr">OD</span>
+        <span class="gdesc">Oculus Dexter – prawe oko</span>
+      </div>
+      <div class="gterm fade-up">
+        <span class="gabbr">Sph</span>
+        <span class="gdesc">Sfera – korekcja wzroku w dioptriach (np. –2,50)</span>
+      </div>
+      <div class="gterm fade-up">
+        <span class="gabbr">Cyl</span>
+        <span class="gdesc">Cylinder – korekcja astygmatyzmu</span>
+      </div>
+      <div class="gterm fade-up">
+        <span class="gabbr">Oś</span>
+        <span class="gdesc">Kierunek astygmatyzmu, wartość 0–180°</span>
+      </div>
+      <div class="gterm fade-up">
+        <span class="gabbr">BC</span>
+        <span class="gdesc">Base Curve – krzywizna podstawy soczewki w mm</span>
+      </div>
+      <div class="gterm fade-up">
+        <span class="gabbr">Dia</span>
+        <span class="gdesc">Diameter – średnica soczewki w mm (np. 14,2)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LANGUAGES ═══ -->
+<section class="langs">
+  <div class="wrap">
+    <div class="sec-header centered">
+      <div class="eyebrow">Języki</div>
+      <h2 class="sec-h">Dostępna w 9 językach</h2>
+      <p class="sec-sub">Aplikacja automatycznie dostosowuje się do języka systemowego Twojego telefonu.</p>
+    </div>
+    <div class="lchips">
+      <span class="lchip">🇵🇱 Polski</span>
+      <span class="lchip">🇬🇧 English</span>
+      <span class="lchip">🇩🇪 Deutsch</span>
+      <span class="lchip">🇪🇸 Español</span>
+      <span class="lchip">🇫🇷 Français</span>
+      <span class="lchip">🇮🇹 Italiano</span>
+      <span class="lchip">🇯🇵 日本語</span>
+      <span class="lchip">🇧🇷 Português</span>
+      <span class="lchip">🇺🇦 Українська</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOWNLOAD ═══ -->
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="download-card">
+      <div class="download-inner">
+        <h2>Gotowy, żeby zacząć?</h2>
+        <p>Bezpłatna aplikacja na Androida. Żadnych subskrypcji, żadnej rejestracji — pobierz i zacznij w minutę.</p>
+        <div class="download-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.anioncode.spojrzyj"
+             target="_blank" rel="noopener" class="play-badge" style="padding:14px 26px;">
+            <svg class="play-badge-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 2.5L19.5 12L4.5 21.5V2.5Z" fill="url(#gp2)"/>
+              <defs>
+                <linearGradient id="gp2" x1="4.5" y1="2.5" x2="19.5" y2="12" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4DD8E8"/>
+                  <stop offset="100%" stop-color="#00B4CC"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="play-badge-text">
+              <small>Dostępne w</small>
+              <strong>Google Play</strong>
+            </div>
+          </a>
+          <span class="req-note">Wymaga Androida 8.0 (API 26) lub nowszego</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <img src="icon.svg" alt="Spojrzyj" />
+        <span>Spojrzyj</span>
+      </a>
+      <div class="footer-tagline">Soczewki kontaktowe pod kontrolą · v3.0</div>
+    </div>
+    <div class="footer-links">
+      <nav class="footer-nav">
+        <a href="#features">Funkcje</a>
+        <a href="#how">Jak działa</a>
+        <a href="#screenshots">Podgląd</a>
+        <a href="privacy.html">Polityka prywatności</a>
+        <a href="mailto:pawkrzysciak@gmail.com">Kontakt</a>
+      </nav>
+      <div class="footer-copy">© 2026 Paweł Krzyściak · Wszelkie prawa zastrzeżone</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

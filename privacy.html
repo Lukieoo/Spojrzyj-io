@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polityka prywatności – Spojrzyj</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:      #006876;
+      --primary-dark: #004E57;
+      --primary-light:#4DD8E8;
+      --surface:      #F5FEFF;
+      --text:         #191C1C;
+      --text-2:       #4A5568;
+      --text-3:       #718096;
+      --white:        #ffffff;
+      --border:       rgba(0,104,118,.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text); background: var(--white);
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--primary);
+      font-weight: 700; font-size: 1.05rem;
+    }
+    .logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .back-link {
+      text-decoration: none; color: var(--text-2); font-size: .88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--primary); }
+
+    /* ── HERO ── */
+    .privacy-hero {
+      background: linear-gradient(150deg, #EDFCFD 0%, #E0F7FA 60%, var(--surface) 100%);
+      padding: 64px 28px 72px; text-align: center;
+    }
+    .privacy-hero .chip {
+      display: inline-block;
+      background: rgba(0,104,118,.1); color: var(--primary);
+      font-size: .78rem; font-weight: 700; letter-spacing: .07em;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .privacy-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; letter-spacing: -.02em; margin-bottom: 14px;
+    }
+    .privacy-hero p { font-size: .95rem; color: var(--text-2); max-width: 540px; margin: 0 auto; }
+    .effective-date {
+      margin-top: 20px;
+      font-size: .82rem; color: var(--text-3);
+    }
+
+    /* ── CONTENT ── */
+    .content-wrap {
+      max-width: 780px; margin: 0 auto;
+      padding: 64px 28px 80px;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 52px;
+    }
+    .toc-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 6px; }
+    .toc a { color: var(--text-2); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .toc a:hover { color: var(--primary); }
+
+    .policy-section { margin-bottom: 52px; }
+    .policy-section:target { scroll-margin-top: 90px; }
+
+    .policy-section h2 {
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--text); margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--surface);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .policy-section h2 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--primary); color: var(--white);
+      font-size: .78rem; font-weight: 800; flex-shrink: 0;
+    }
+
+    .policy-section p { font-size: .93rem; color: var(--text-2); margin-bottom: 14px; }
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-section ul {
+      list-style: none; padding: 0;
+      margin: 14px 0;
+    }
+    .policy-section ul li {
+      font-size: .93rem; color: var(--text-2);
+      padding: 6px 0 6px 22px;
+      position: relative;
+    }
+    .policy-section ul li::before {
+      content: '·';
+      position: absolute; left: 8px;
+      color: var(--primary); font-weight: 700; font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .highlight-box {
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 18px 0;
+      font-size: .9rem; color: var(--text-2);
+    }
+    .highlight-box strong { color: var(--primary); }
+
+    .third-party {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .third-party-name { font-weight: 700; font-size: .95rem; color: var(--text); margin-bottom: 4px; }
+    .third-party p { font-size: .85rem; margin-bottom: 4px; }
+    .third-party a { color: var(--primary); }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 20px; padding: 32px;
+      text-align: center; color: var(--white);
+    }
+    .contact-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .contact-card p { font-size: .88rem; color: rgba(255,255,255,.75); margin-bottom: 18px; }
+    .contact-card a {
+      display: inline-block;
+      background: var(--white); color: var(--primary);
+      text-decoration: none; font-weight: 700; font-size: .9rem;
+      padding: 11px 26px; border-radius: 100px;
+      transition: opacity .2s;
+    }
+    .contact-card a:hover { opacity: .9; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111618; color: #8A9FA8;
+      padding: 44px 28px; text-align: center;
+    }
+    .footer-inner { max-width: 700px; margin: 0 auto; }
+    .footer-logo {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      text-decoration: none; margin-bottom: 18px;
+    }
+    .footer-logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .footer-logo span { font-size: .9rem; font-weight: 700; color: #D8E0E3; }
+    .footer-nav { display: flex; gap: 24px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+    .footer-nav a { color: #8A9FA8; text-decoration: none; font-size: .82rem; transition: color .2s; }
+    .footer-nav a:hover { color: var(--primary-light); }
+    .footer-copy { font-size: .76rem; color: #4A5A60; }
+
+    /* ── LANG SWITCHER ── */
+    .lang-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 28px;
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 6px;
+    }
+    .lang-btn {
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 100px;
+      font-size: .78rem; font-weight: 600; color: var(--text-2);
+      border: 1px solid var(--border);
+      background: var(--white);
+      transition: background .18s, color .18s, border-color .18s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .lang-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); pointer-events: none; }
+
+    @media (max-width: 600px) {
+      .content-wrap { padding: 48px 20px 64px; }
+      .lang-bar { padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="icon.svg" alt="Spojrzyj" />
+      Spojrzyj
+    </a>
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Powrót
+    </a>
+  </div>
+</header>
+
+<!-- ═══ LANG SWITCHER ═══ -->
+<div class="lang-bar">
+  <a href="privacy.html"    class="lang-btn active">🇵🇱 PL</a>
+  <a href="privacy-en.html" class="lang-btn">🇬🇧 EN</a>
+  <a href="privacy-de.html" class="lang-btn">🇩🇪 DE</a>
+  <a href="privacy-es.html" class="lang-btn">🇪🇸 ES</a>
+  <a href="privacy-fr.html" class="lang-btn">🇫🇷 FR</a>
+  <a href="privacy-it.html" class="lang-btn">🇮🇹 IT</a>
+  <a href="privacy-ja.html" class="lang-btn">🇯🇵 JA</a>
+  <a href="privacy-pt.html" class="lang-btn">🇧🇷 PT</a>
+  <a href="privacy-uk.html" class="lang-btn">🇺🇦 UK</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<div class="privacy-hero">
+  <div class="chip">Dokument prawny</div>
+  <h1>Polityka prywatności</h1>
+  <p>Zależy nam na Twojej prywatności. Poniżej opisujemy, jakie dane przetwarzamy i w jaki sposób.</p>
+  <p class="effective-date">Obowiązuje od: 1 czerwca 2026 r.</p>
+</div>
+
+<!-- ═══ CONTENT ═══ -->
+<div class="content-wrap">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Spis treści</div>
+    <ol>
+      <li><a href="#s1">Kim jesteśmy</a></li>
+      <li><a href="#s2">Dane przechowywane lokalnie</a></li>
+      <li><a href="#s3">Dane zbierane automatycznie</a></li>
+      <li><a href="#s4">Reklamy (Google AdMob)</a></li>
+      <li><a href="#s5">Uprawnienia systemowe</a></li>
+      <li><a href="#s6">Przekazywanie danych osobom trzecim</a></li>
+      <li><a href="#s7">Prawa użytkownika (RODO)</a></li>
+      <li><a href="#s8">Bezpieczeństwo danych</a></li>
+      <li><a href="#s9">Dzieci</a></li>
+      <li><a href="#s10">Zmiany polityki</a></li>
+      <li><a href="#s11">Kontakt</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div class="policy-section" id="s1">
+    <h2><span class="num">1</span> Kim jesteśmy</h2>
+    <p>Aplikacja <strong>Spojrzyj – Soczewki kontaktowe</strong> jest rozwijana przez:</p>
+    <div class="highlight-box">
+      <strong>Paweł Krzyściak</strong><br />
+      E-mail: <a href="mailto:pawkrzysciak@gmail.com" style="color:var(--primary)">pawkrzysciak@gmail.com</a><br />
+      Polska
+    </div>
+    <p>Niniejsza polityka prywatności opisuje, w jaki sposób aplikacja przetwarza dane użytkowników na urządzeniach z systemem Android.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="policy-section" id="s2">
+    <h2><span class="num">2</span> Dane przechowywane lokalnie</h2>
+    <div class="highlight-box">
+      <strong>Twoje dane nigdy nie opuszczają urządzenia.</strong> Aplikacja nie posiada własnych serwerów ani chmury. Wszystkie informacje są zapisywane wyłącznie w lokalnej bazie danych na Twoim telefonie.
+    </div>
+    <p>Lokalnie możesz przechowywać:</p>
+    <ul>
+      <li>Daty otwarcia i czasy noszenia soczewek kontaktowych</li>
+      <li>Parametry przepisów okulistycznych (sfera, cylinder, oś, BC, średnica)</li>
+      <li>Notatki i nazwy własne profili soczewek</li>
+      <li>Daty i szczegóły wizyt u lekarza</li>
+      <li>Wybrane preferencje kolorystyczne i ustawienia aplikacji</li>
+    </ul>
+    <p>Odinstalowanie aplikacji trwale usuwa wszystkie przechowywane dane z urządzenia.</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="policy-section" id="s3">
+    <h2><span class="num">3</span> Dane zbierane automatycznie</h2>
+    <p>Sama aplikacja <strong>nie zbiera</strong> żadnych danych analitycznych, nie wysyła raportów awarii ani statystyk na własne serwery.</p>
+    <p>Google Play i system Android mogą jednak zbierać anonimowe dane dotyczące instalacji i działania aplikacji zgodnie z ich własną polityką prywatności. Informacje te nie są dostępne dla dewelopera aplikacji w formie identyfikowalnej.</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="policy-section" id="s4">
+    <h2><span class="num">4</span> Reklamy (Google AdMob)</h2>
+    <p>Aplikacja korzysta z platformy reklamowej <strong>Google AdMob</strong> w celu wyświetlania reklam. AdMob może zbierać i przetwarzać następujące dane:</p>
+    <ul>
+      <li>Identyfikator reklamowy urządzenia (Advertising ID)</li>
+      <li>Adres IP i przybliżona lokalizacja (kraj/region)</li>
+      <li>Informacje o urządzeniu (model, system operacyjny, język)</li>
+      <li>Dane dotyczące interakcji z reklamami</li>
+    </ul>
+    <div class="third-party">
+      <div class="third-party-name">Google AdMob / Google LLC</div>
+      <p>Polityka prywatności: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+      <p>Możesz zrezygnować z reklam spersonalizowanych w ustawieniach systemu Android:<br /><em>Ustawienia → Google → Reklamy → Zrezygnuj z personalizacji reklam</em></p>
+    </div>
+    <p>Wersja bezpłatna aplikacji zawiera reklamy. Dewelopment aplikacji jest finansowany przez te wyświetlenia.</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="policy-section" id="s5">
+    <h2><span class="num">5</span> Uprawnienia systemowe</h2>
+    <p>Aplikacja może prosić o następujące uprawnienia:</p>
+    <ul>
+      <li><strong>Powiadomienia</strong> (POST_NOTIFICATIONS) — do wysyłania przypomnień o wymianie soczewek. Android 13+ wymaga wyraźnej zgody.</li>
+      <li><strong>Dokładne alarmy</strong> (SCHEDULE_EXACT_ALARM) — do planowania powiadomień w wybranym czasie. Używane wyłącznie do przypomnień.</li>
+      <li><strong>Uruchamianie po restarcie</strong> (RECEIVE_BOOT_COMPLETED) — do przywrócenia zaplanowanych przypomnień po restarcie urządzenia.</li>
+      <li><strong>Dostęp do kalendarza</strong> (READ_CALENDAR, WRITE_CALENDAR) — opcjonalnie, do dodawania dat wymiany do systemowego kalendarza. Pyta o zgodę w momencie użycia.</li>
+      <li><strong>Internet</strong> (INTERNET) — wymagany wyłącznie przez Google AdMob do wczytywania reklam.</li>
+    </ul>
+    <p>Żadne uprawnienie nie jest używane w sposób inny niż opisany powyżej. Aplikacja nie uzyskuje dostępu do aparatu, mikrofonu, kontaktów, lokalizacji ani plików.</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="policy-section" id="s6">
+    <h2><span class="num">6</span> Przekazywanie danych osobom trzecim</h2>
+    <p>Deweloper aplikacji <strong>nie sprzedaje, nie udostępnia ani nie przekazuje</strong> żadnych Twoich danych osobom trzecim.</p>
+    <p>Jedyną stroną trzecią, która może przetwarzać dane w związku z korzystaniem z aplikacji, jest Google LLC (AdMob) — jak opisano w punkcie 4.</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="policy-section" id="s7">
+    <h2><span class="num">7</span> Prawa użytkownika (RODO)</h2>
+    <p>Zgodnie z Rozporządzeniem Ogólnym o Ochronie Danych (RODO/GDPR) przysługują Ci następujące prawa:</p>
+    <ul>
+      <li><strong>Prawo dostępu</strong> — wgląd w dane przechowywane przez aplikację (dostępne bezpośrednio w interfejsie).</li>
+      <li><strong>Prawo do usunięcia</strong> — usunięcie danych z aplikacji lub odinstalowanie jej całkowicie usuwa wszystkie dane lokalne.</li>
+      <li><strong>Prawo do przenoszenia</strong> — dane są przechowywane lokalnie na Twoim urządzeniu, masz do nich pełny dostęp.</li>
+      <li><strong>Prawo do sprzeciwu wobec profilowania</strong> — możesz wyłączyć spersonalizowane reklamy w ustawieniach systemu Android.</li>
+    </ul>
+    <p>W przypadku pytań dotyczących Twoich praw skontaktuj się pod adresem <a href="mailto:pawkrzysciak@gmail.com" style="color:var(--primary)">pawkrzysciak@gmail.com</a>.</p>
+  </div>
+
+  <!-- 8 -->
+  <div class="policy-section" id="s8">
+    <h2><span class="num">8</span> Bezpieczeństwo danych</h2>
+    <p>Ponieważ wszystkie dane są przechowywane wyłącznie lokalnie na Twoim urządzeniu, ich bezpieczeństwo zależy od zabezpieczenia samego urządzenia (blokada ekranu, szyfrowanie dysku). Aplikacja nie wprowadza żadnych dodatkowych mechanizmów szyfrowania bazy danych.</p>
+    <p>Zalecamy regularne tworzenie kopii zapasowych urządzenia.</p>
+  </div>
+
+  <!-- 9 -->
+  <div class="policy-section" id="s9">
+    <h2><span class="num">9</span> Dzieci</h2>
+    <p>Aplikacja nie jest skierowana do dzieci poniżej 13. roku życia. Nie gromadzimy świadomie żadnych danych od dzieci. Jeśli uważasz, że Twoje dziecko korzysta z aplikacji, skontaktuj się z nami — usuniemy wszelkie dane bez zbędnej zwłoki.</p>
+  </div>
+
+  <!-- 10 -->
+  <div class="policy-section" id="s10">
+    <h2><span class="num">10</span> Zmiany polityki prywatności</h2>
+    <p>Możemy aktualizować niniejszą politykę w miarę rozwoju aplikacji. O istotnych zmianach poinformujemy poprzez aktualizację daty obowiązywania na górze tej strony.</p>
+    <p>Dalsze korzystanie z aplikacji po wprowadzeniu zmian oznacza akceptację zaktualizowanej polityki.</p>
+  </div>
+
+  <!-- 11 -->
+  <div class="policy-section" id="s11">
+    <h2><span class="num">11</span> Kontakt</h2>
+    <p>Masz pytania dotyczące prywatności lub chcesz skorzystać ze swoich praw? Napisz do nas:</p>
+    <div class="contact-card">
+      <h3>Skontaktuj się z nami</h3>
+      <p>Odpowiemy w ciągu 72 godzin w dni robocze.</p>
+      <a href="mailto:pawkrzysciak@gmail.com">pawkrzysciak@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo">
+      <img src="icon.svg" alt="Spojrzyj" />
+      <span>Spojrzyj</span>
+    </a>
+    <nav class="footer-nav">
+      <a href="index.html">Strona główna</a>
+      <a href="index.html#features">Funkcje</a>
+      <a href="privacy.html">Polityka prywatności</a>
+      <a href="mailto:pawkrzysciak@gmail.com">Kontakt</a>
+    </nav>
+    <p class="footer-copy">© 2026 Paweł Krzyściak · Spojrzyj v3.0 · Wszelkie prawa zastrzeżone</p>
+  </div>
+</footer>
+
+</body>
+</html>

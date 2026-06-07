@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プライバシーポリシー – Spojrzyj</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:      #006876;
+      --primary-dark: #004E57;
+      --primary-light:#4DD8E8;
+      --surface:      #F5FEFF;
+      --text:         #191C1C;
+      --text-2:       #4A5568;
+      --text-3:       #718096;
+      --white:        #ffffff;
+      --border:       rgba(0,104,118,.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; color: var(--text); background: var(--white); line-height: 1.8; -webkit-font-smoothing: antialiased; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary); font-weight: 700; font-size: 1.05rem; }
+    .logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .back-link { text-decoration: none; color: var(--text-2); font-size: .88rem; font-weight: 500; display: flex; align-items: center; gap: 6px; transition: color .2s; }
+    .back-link:hover { color: var(--primary); }
+    .privacy-hero { background: linear-gradient(150deg, #EDFCFD 0%, #E0F7FA 60%, var(--surface) 100%); padding: 64px 28px 72px; text-align: center; }
+    .privacy-hero .chip { display: inline-block; background: rgba(0,104,118,.1); color: var(--primary); font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 18px; }
+    .privacy-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 14px; }
+    .privacy-hero p { font-size: .95rem; color: var(--text-2); max-width: 540px; margin: 0 auto; }
+    .effective-date { margin-top: 20px; font-size: .82rem; color: var(--text-3); }
+    .content-wrap { max-width: 780px; margin: 0 auto; padding: 64px 28px 80px; }
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 52px; }
+    .toc-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 6px; }
+    .toc a { color: var(--text-2); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .toc a:hover { color: var(--primary); }
+    .policy-section { margin-bottom: 52px; }
+    .policy-section:target { scroll-margin-top: 90px; }
+    .policy-section h2 { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--surface); display: flex; align-items: center; gap: 10px; }
+    .policy-section h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--white); font-size: .78rem; font-weight: 800; flex-shrink: 0; }
+    .policy-section p { font-size: .93rem; color: var(--text-2); margin-bottom: 14px; }
+    .policy-section p:last-child { margin-bottom: 0; }
+    .policy-section ul { list-style: none; padding: 0; margin: 14px 0; }
+    .policy-section ul li { font-size: .93rem; color: var(--text-2); padding: 6px 0 6px 22px; position: relative; }
+    .policy-section ul li::before { content: '·'; position: absolute; left: 8px; color: var(--primary); font-weight: 700; font-size: 1.1rem; line-height: 1.4; }
+    .highlight-box { background: var(--surface); border-left: 3px solid var(--primary); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 18px 0; font-size: .9rem; color: var(--text-2); }
+    .highlight-box strong { color: var(--primary); }
+    .third-party { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 14px 0; }
+    .third-party-name { font-weight: 700; font-size: .95rem; color: var(--text); margin-bottom: 4px; }
+    .third-party p { font-size: .85rem; margin-bottom: 4px; }
+    .third-party a { color: var(--primary); }
+    .contact-card { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 20px; padding: 32px; text-align: center; color: var(--white); }
+    .contact-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .contact-card p { font-size: .88rem; color: rgba(255,255,255,.75); margin-bottom: 18px; }
+    .contact-card a { display: inline-block; background: var(--white); color: var(--primary); text-decoration: none; font-weight: 700; font-size: .9rem; padding: 11px 26px; border-radius: 100px; transition: opacity .2s; }
+    .contact-card a:hover { opacity: .9; }
+    footer { background: #111618; color: #8A9FA8; padding: 44px 28px; text-align: center; }
+    .footer-inner { max-width: 700px; margin: 0 auto; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; margin-bottom: 18px; }
+    .footer-logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .footer-logo span { font-size: .9rem; font-weight: 700; color: #D8E0E3; }
+    .footer-nav { display: flex; gap: 24px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+    .footer-nav a { color: #8A9FA8; text-decoration: none; font-size: .82rem; transition: color .2s; }
+    .footer-nav a:hover { color: var(--primary-light); }
+    .footer-copy { font-size: .76rem; color: #4A5A60; }
+    .lang-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 28px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 100px; font-size: .78rem; font-weight: 600; color: var(--text-2); border: 1px solid var(--border); background: var(--white); transition: background .18s, color .18s, border-color .18s; white-space: nowrap; }
+    .lang-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .lang-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); pointer-events: none; }
+    @media (max-width: 600px) { .content-wrap { padding: 48px 20px 64px; } .lang-bar { padding: 10px 16px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="icon.svg" alt="Spojrzyj" />
+      Spojrzyj
+    </a>
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      戻る
+    </a>
+  </div>
+</header>
+
+<div class="lang-bar">
+  <a href="privacy.html"    class="lang-btn">🇵🇱 PL</a>
+  <a href="privacy-en.html" class="lang-btn">🇬🇧 EN</a>
+  <a href="privacy-de.html" class="lang-btn">🇩🇪 DE</a>
+  <a href="privacy-es.html" class="lang-btn">🇪🇸 ES</a>
+  <a href="privacy-fr.html" class="lang-btn">🇫🇷 FR</a>
+  <a href="privacy-it.html" class="lang-btn">🇮🇹 IT</a>
+  <a href="privacy-ja.html" class="lang-btn active">🇯🇵 JA</a>
+  <a href="privacy-pt.html" class="lang-btn">🇧🇷 PT</a>
+  <a href="privacy-uk.html" class="lang-btn">🇺🇦 UK</a>
+</div>
+
+<div class="privacy-hero">
+  <div class="chip">法的文書</div>
+  <h1>プライバシーポリシー</h1>
+  <p>お客様のプライバシーを大切にしています。以下に、処理するデータの内容と方法を説明します。</p>
+  <p class="effective-date">発効日：2026年6月1日</p>
+</div>
+
+<div class="content-wrap">
+
+  <div class="toc">
+    <div class="toc-title">目次</div>
+    <ol>
+      <li><a href="#s1">私たちについて</a></li>
+      <li><a href="#s2">ローカルに保存されるデータ</a></li>
+      <li><a href="#s3">自動的に収集されるデータ</a></li>
+      <li><a href="#s4">広告（Google AdMob）</a></li>
+      <li><a href="#s5">システム権限</a></li>
+      <li><a href="#s6">第三者へのデータ提供</a></li>
+      <li><a href="#s7">お客様の権利（GDPR）</a></li>
+      <li><a href="#s8">データセキュリティ</a></li>
+      <li><a href="#s9">子どもについて</a></li>
+      <li><a href="#s10">ポリシーの変更</a></li>
+      <li><a href="#s11">お問い合わせ</a></li>
+    </ol>
+  </div>
+
+  <div class="policy-section" id="s1">
+    <h2><span class="num">1</span> 私たちについて</h2>
+    <p>アプリ <strong>Spojrzyj – コンタクトレンズ</strong> は以下の者が開発しています：</p>
+    <div class="highlight-box">
+      <strong>Paweł Krzyściak</strong><br />
+      メール：<a href="mailto:pawkrzysciak@gmail.com" style="color:var(--primary)">pawkrzysciak@gmail.com</a><br />
+      ポーランド
+    </div>
+    <p>本プライバシーポリシーは、Androidデバイス上でアプリがユーザーデータをどのように処理するかを説明するものです。</p>
+  </div>
+
+  <div class="policy-section" id="s2">
+    <h2><span class="num">2</span> ローカルに保存されるデータ</h2>
+    <div class="highlight-box">
+      <strong>お客様のデータはデバイスから外部に送信されることはありません。</strong> アプリは独自のサーバーやクラウドを持っていません。すべての情報はお客様のスマートフォン上のローカルデータベースにのみ保存されます。
+    </div>
+    <p>ローカルに保存できるデータ：</p>
+    <ul>
+      <li>コンタクトレンズの開封日と装用時間</li>
+      <li>眼科処方パラメーター（球面度数、円柱度数、軸、BC、直径）</li>
+      <li>レンズプロファイルのメモとカスタム名</li>
+      <li>通院日時と詳細</li>
+      <li>選択したカラー設定とアプリの設定</li>
+    </ul>
+    <p>アプリをアンインストールすると、デバイスに保存されたすべてのデータが完全に削除されます。</p>
+  </div>
+
+  <div class="policy-section" id="s3">
+    <h2><span class="num">3</span> 自動的に収集されるデータ</h2>
+    <p>アプリ自体は、分析データを<strong>収集せず</strong>、クラッシュレポートや統計情報を独自のサーバーに送信することもありません。</p>
+    <p>ただし、Google PlayおよびシステムのAndroidは、それぞれのプライバシーポリシーに従い、アプリのインストールや使用状況に関する匿名データを収集する場合があります。これらの情報は、個人を特定できる形でアプリ開発者に提供されることはありません。</p>
+  </div>
+
+  <div class="policy-section" id="s4">
+    <h2><span class="num">4</span> 広告（Google AdMob）</h2>
+    <p>アプリは広告表示のために <strong>Google AdMob</strong> 広告プラットフォームを利用しています。AdMobは以下のデータを収集・処理する場合があります：</p>
+    <ul>
+      <li>デバイスの広告ID（Advertising ID）</li>
+      <li>IPアドレスおよびおおよその位置情報（国・地域）</li>
+      <li>デバイス情報（機種、OS、言語）</li>
+      <li>広告とのインタラクションに関するデータ</li>
+    </ul>
+    <div class="third-party">
+      <div class="third-party-name">Google AdMob / Google LLC</div>
+      <p>プライバシーポリシー：<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+      <p>Androidシステム設定からパーソナライズド広告をオプトアウトできます：<br /><em>設定 → Google → 広告 → 広告のパーソナライズをオプトアウト</em></p>
+    </div>
+    <p>無料版のアプリには広告が含まれています。アプリの開発はこれらの広告表示によって資金調達されています。</p>
+  </div>
+
+  <div class="policy-section" id="s5">
+    <h2><span class="num">5</span> システム権限</h2>
+    <p>アプリは以下の権限を要求する場合があります：</p>
+    <ul>
+      <li><strong>通知</strong>（POST_NOTIFICATIONS）— レンズ交換リマインダーの送信のため。Android 13以降では明示的な同意が必要です。</li>
+      <li><strong>正確なアラーム</strong>（SCHEDULE_EXACT_ALARM）— 選択した時刻への通知スケジュール設定のため。リマインダー専用に使用されます。</li>
+      <li><strong>起動時の受信</strong>（RECEIVE_BOOT_COMPLETED）— デバイス再起動後にスケジュールされたリマインダーを復元するため。</li>
+      <li><strong>カレンダーアクセス</strong>（READ_CALENDAR, WRITE_CALENDAR）— オプションとして、交換日をシステムカレンダーに追加するため。使用時に同意を求めます。</li>
+      <li><strong>インターネット</strong>（INTERNET）— Google AdMobが広告を読み込むためにのみ必要です。</li>
+    </ul>
+    <p>いかなる権限も上記以外の方法では使用されません。アプリはカメラ、マイク、連絡先、位置情報、ファイルにアクセスしません。</p>
+  </div>
+
+  <div class="policy-section" id="s6">
+    <h2><span class="num">6</span> 第三者へのデータ提供</h2>
+    <p>アプリ開発者は、お客様の個人データを第三者に<strong>販売、共有、または提供することはありません</strong>。</p>
+    <p>アプリの使用に関連してデータを処理する可能性のある唯一の第三者は、Google LLC（AdMob）です。詳細は第4項を参照してください。</p>
+  </div>
+
+  <div class="policy-section" id="s7">
+    <h2><span class="num">7</span> お客様の権利（GDPR）</h2>
+    <p>EU一般データ保護規則（GDPR）に基づき、お客様は以下の権利を有します：</p>
+    <ul>
+      <li><strong>アクセス権</strong> — アプリに保存されたデータを確認する（インターフェースから直接利用可能）。</li>
+      <li><strong>消去権</strong> — アプリからデータを削除するか、アプリを完全にアンインストールすると、すべてのローカルデータが削除されます。</li>
+      <li><strong>データポータビリティ権</strong> — データはデバイス上にローカルに保存されており、完全にアクセスできます。</li>
+      <li><strong>プロファイリングへの異議申し立て権</strong> — Androidシステム設定でパーソナライズド広告を無効にできます。</li>
+    </ul>
+    <p>お客様の権利に関するご質問は、<a href="mailto:pawkrzysciak@gmail.com" style="color:var(--primary)">pawkrzysciak@gmail.com</a> までお問い合わせください。</p>
+  </div>
+
+  <div class="policy-section" id="s8">
+    <h2><span class="num">8</span> データセキュリティ</h2>
+    <p>すべてのデータはお客様のデバイス上にのみローカルに保存されるため、そのセキュリティはデバイス自体のセキュリティ（画面ロック、ディスク暗号化）に依存します。アプリはデータベースの追加的な暗号化機構を導入していません。</p>
+    <p>定期的にデバイスのバックアップを取ることをお勧めします。</p>
+  </div>
+
+  <div class="policy-section" id="s9">
+    <h2><span class="num">9</span> 子どもについて</h2>
+    <p>このアプリは13歳未満の子どもを対象としていません。子どものデータを意図的に収集することはありません。お子様がアプリを使用していると思われる場合は、ご連絡ください。遅滞なくデータを削除します。</p>
+  </div>
+
+  <div class="policy-section" id="s10">
+    <h2><span class="num">10</span> プライバシーポリシーの変更</h2>
+    <p>アプリの進化に伴い、本ポリシーを更新する場合があります。重要な変更については、このページ上部の発効日を更新することでお知らせします。</p>
+    <p>変更後もアプリを引き続き使用することは、更新されたポリシーへの同意を意味します。</p>
+  </div>
+
+  <div class="policy-section" id="s11">
+    <h2><span class="num">11</span> お問い合わせ</h2>
+    <p>プライバシーに関するご質問やご自身の権利の行使についてはお問い合わせください：</p>
+    <div class="contact-card">
+      <h3>お問い合わせ</h3>
+      <p>営業日72時間以内にご返信いたします。</p>
+      <a href="mailto:pawkrzysciak@gmail.com">pawkrzysciak@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="footer-logo">
+      <img src="icon.svg" alt="Spojrzyj" />
+      <span>Spojrzyj</span>
+    </a>
+    <nav class="footer-nav">
+      <a href="index.html">ホーム</a>
+      <a href="index.html#features">機能</a>
+      <a href="privacy-ja.html">プライバシーポリシー</a>
+      <a href="mailto:pawkrzysciak@gmail.com">お問い合わせ</a>
+    </nav>
+    <p class="footer-copy">© 2026 Paweł Krzyściak · Spojrzyj v3.0 · All rights reserved</p>
+  </div>
+</footer>
+
+</body>
+</html>
